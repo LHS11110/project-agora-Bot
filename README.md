@@ -12,6 +12,17 @@ git clone https://github.com/LHS11110/project-agora-Bot.git
 python -m pip install ./project-agora-BE/sdk/python ./project-agora-Bot
 ```
 
+## 환경 변수
+
+예제는 다음 값을 환경 변수에서 읽습니다. [`.env.example`](.env.example)을 `.env`로 복사해 채운 뒤 `set -a; . ./.env; set +a`로 불러오세요. `.env`와 토큰 파일은 Git에서 제외됩니다.
+
+| 이름 | 용도 |
+| --- | --- |
+| `AGORA_USER_TOKEN` | 봇을 만들고 관리할 캔버스 관리자의 토큰 |
+| `AGORA_BOT_TOKEN` | 봇으로 접속할 때 쓰는 토큰 |
+| `AGORA_CANVAS_PASSWORD` | 비밀번호가 있는 캔버스의 비밀번호 |
+| `AGORA_URL` | 서버 주소. 기본값 `https://frelog.p-e.kr` |
+
 ## 봇 만들기와 접속
 
 캔버스 소유자·관리자 그룹 사용자만 봇을 생성할 수 있습니다. 봇 자체는 다른 봇을 생성할 수 없습니다.
@@ -45,7 +56,7 @@ with owner.canvas(2053) as canvas:
     canvas.revoke_bot(bot_id)           # 참여자 제거로 연결 종료 + 자격 증명 폐기
 ```
 
-직접 `owner.revoke_bot(...)` HTTP 호출만 하면 새 HTTP 인증은 즉시 거부되며 이미 열린 WSS는 최대 60초의 접속 임대가 끝날 때 종료됩니다. 즉시 참여자 제거까지 하려면 `CanvasSession.revoke_bot()`을 쓰세요. 봇 접속 임대는 SDK가 자동 갱신합니다. 생성자 탈퇴·정지는 새 봇 인증도 차단합니다.
+직접 `owner.revoke_bot(...)` HTTP 호출만 하면 새 HTTP 인증은 즉시 거부되며 이미 열린 WSS는 최대 60초의 접속 임대가 끝날 때 종료됩니다. 즉시 참여자 제거까지 하려면 `BotSession.revoke_bot()`을 쓰세요. 봇 접속 임대는 SDK가 자동 갱신합니다. 생성자 탈퇴·정지는 새 봇 인증도 차단합니다.
 
 `create_bot(name, token_file="~/.agora/bot.json")`은 토큰을 본인만 읽을 수 있는 새 파일(0600)에 저장하고, `BotClient.from_bot_file(path)`이 그 파일로 접속합니다. 이미 있는 파일은 덮어쓰지 않습니다. 명령줄에서는 [`examples/create_bot.py`](examples/create_bot.py)를 쓸 수 있습니다.
 
@@ -103,4 +114,4 @@ AGORA_TEST_CHROME=/usr/bin/google-chrome python -m unittest discover -s tests
 
 ## 라이선스
 
-MIT. [LICENSE](LICENSE)를 참고하세요.
+[MIT 라이선스](LICENSE)로 배포합니다. 함께 설치되는 외부 라이브러리는 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)에 정리했습니다.

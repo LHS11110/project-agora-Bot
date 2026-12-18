@@ -1,12 +1,36 @@
+# Credentials: never commit these
+.env
+.env.*
+!.env.example
+.credentials/
+.agora/
+bot.json
+*.bot.json
+*.token
+*.token.json
+
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
-.venv/
+.eggs/
 build/
 dist/
+.venv/
+venv/
 .pytest_cache/
-.env
-*.token
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-.credentials/
-*.token.json
+# Playwright
+test-results/
+playwright-report/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

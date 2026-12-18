@@ -11,6 +11,10 @@ license = {file = "LICENSE"}
 requires-python = ">=3.10"
 dependencies = ["agora-canvas>=0.2,<0.3"]
 
+[project.urls]
+Repository = "https://github.com/LHS11110/project-agora-Bot"
+Issues = "https://github.com/LHS11110/project-agora-Bot/issues"
+
 [project.optional-dependencies]
 voice = ["playwright>=1.49,<2"]
 
